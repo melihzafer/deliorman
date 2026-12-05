@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { X } from "lucide-react";
 
+import { MENU_IMAGES_ENABLED } from "./masaConstants";
 import { t } from "./masaTranslations";
 import type { Locale, MasaStyles } from "./masaTypes";
 
@@ -79,27 +80,29 @@ export function MasaDrawer({
             </div>
           </div>
 
-          <div className={styles.field}>
-            <p className={styles.fieldLabel}>{t(locale, "menuImages")}</p>
-            <div className={styles.segment}>
-              <button
-                type="button"
-                className={`${styles.segBtn} ${showImages ? styles.segBtnActive : ""}`}
-                aria-pressed={showImages}
-                onClick={() => onShowImagesChange(true)}
-              >
-                {t(locale, "soundOn")}
-              </button>
-              <button
-                type="button"
-                className={`${styles.segBtn} ${!showImages ? styles.segBtnActive : ""}`}
-                aria-pressed={!showImages}
-                onClick={() => onShowImagesChange(false)}
-              >
-                {t(locale, "soundOff")}
-              </button>
+          {MENU_IMAGES_ENABLED ? (
+            <div className={styles.field}>
+              <p className={styles.fieldLabel}>{t(locale, "menuImages")}</p>
+              <div className={styles.segment}>
+                <button
+                  type="button"
+                  className={`${styles.segBtn} ${showImages ? styles.segBtnActive : ""}`}
+                  aria-pressed={showImages}
+                  onClick={() => onShowImagesChange(true)}
+                >
+                  {t(locale, "soundOn")}
+                </button>
+                <button
+                  type="button"
+                  className={`${styles.segBtn} ${!showImages ? styles.segBtnActive : ""}`}
+                  aria-pressed={!showImages}
+                  onClick={() => onShowImagesChange(false)}
+                >
+                  {t(locale, "soundOff")}
+                </button>
+              </div>
             </div>
-          </div>
+          ) : null}
 
           <div className={styles.field}>
             <p className={styles.fieldLabel}>{t(locale, "soundEffects")}</p>

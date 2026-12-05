@@ -14,6 +14,14 @@ export const COOLDOWN_KEY_PREFIX = "deliorman.masa.cooldown";
  */
 export const WAITER_CALL_ENABLED = false;
 
+/**
+ * QR-menu photo feature flag.
+ *
+ * When false the category photo strip is not rendered and the
+ * "menu photos" toggle is hidden in the drawer.
+ */
+export const MENU_IMAGES_ENABLED = false;
+
 const LOCAL_TEST_HOSTS = new Set([
   "localhost:3000",
   "localhost:3001",

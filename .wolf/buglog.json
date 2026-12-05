@@ -1866,6 +1866,102 @@
       "related_bugs": [],
       "occurrences": 1,
       "last_seen": "2026-11-03T14:10:03.347Z"
+    },
+    {
+      "id": "bug-115",
+      "timestamp": "2026-12-05T09:54:06.367Z",
+      "error_message": "Incorrect value in code",
+      "file": "src/app/masa/MasaMenuList.tsx",
+      "root_cause": "Had \"./masaMenuUtils\"",
+      "fix": "Changed to \"./masaConstants\"",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T09:54:06.367Z"
+    },
+    {
+      "id": "bug-116",
+      "timestamp": "2026-12-05T09:54:10.984Z",
+      "error_message": "Incorrect value in code",
+      "file": "src/app/masa/MasaDrawer.tsx",
+      "root_cause": "Had \"./masaTranslations\"",
+      "fix": "Changed to \"./masaConstants\"",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T09:54:10.984Z"
+    },
+    {
+      "id": "bug-117",
+      "timestamp": "2026-12-05T09:58:48.311Z",
+      "error_message": "Incorrect value in code",
+      "file": "public/data/menu.json",
+      "root_cause": "Had \"Bankya Maden Suyu\"",
+      "fix": "Changed to \"Bankya Doğal Mineralli Su\"",
+      "tags": [
+        "auto-detected",
+        "wrong-value",
+        "json"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T09:58:48.311Z"
+    },
+    {
+      "id": "bug-118",
+      "timestamp": "2026-12-05T09:59:00.674Z",
+      "error_message": "Wrong reference: Leaf should be CupSoda",
+      "file": "src/app/masa/masaCategoryIcons.tsx",
+      "root_cause": "Used \"Leaf\" instead of \"CupSoda\"",
+      "fix": "Changed Leaf → CupSoda",
+      "tags": [
+        "auto-detected",
+        "wrong-reference",
+        "tsx"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T09:59:00.674Z"
+    },
+    {
+      "id": "bug-119",
+      "timestamp": "2026-12-05T09:59:02.345Z",
+      "error_message": "Type error",
+      "file": "src/app/masa/wizard/menuTags.ts",
+      "root_cause": "Missing or incorrect type annotation",
+      "fix": "Added type assertion/annotation",
+      "tags": [
+        "auto-detected",
+        "type-fix",
+        "ts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T09:59:02.345Z"
+    },
+    {
+      "id": "bug-120",
+      "timestamp": "2026-12-05T09:59:03.184Z",
+      "error_message": "Wrong reference: SALADS should be SOFT_DRINKS",
+      "file": "src/app/masa/wizard/menuTags.ts",
+      "root_cause": "Used \"SALADS\" instead of \"SOFT_DRINKS\"",
+      "fix": "Changed SALADS → SOFT_DRINKS",
+      "tags": [
+        "auto-detected",
+        "wrong-reference",
+        "ts"
+      ],
+      "related_bugs": [],
+      "occurrences": 1,
+      "last_seen": "2026-12-05T09:59:03.184Z"
     }
   ]
 }

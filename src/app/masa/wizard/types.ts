@@ -187,6 +187,7 @@ export const DEFAULT_ANSWERS: WizardAnswers = {};
 
 const DRINK_CATEGORIES = new Set<string>([
   "hot-beverages",
+  "soft-drinks",
   "beer-cider-other-drinks",
   "rakia",
   "wines",

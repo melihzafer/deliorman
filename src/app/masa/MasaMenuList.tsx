@@ -2,6 +2,7 @@ import Image from "next/image";
 import { UtensilsCrossed } from "lucide-react";
 
 import { getCategoryImageCards } from "../_lib/menuCategoryImages";
+import { MENU_IMAGES_ENABLED } from "./masaConstants";
 import { formatPrice, localized } from "./masaMenuUtils";
 import { t } from "./masaTranslations";
 import type { Locale, MasaStyles, QrMenuCategory } from "./masaTypes";
@@ -25,7 +26,7 @@ export function MasaMenuList({
 
   const title = localized(activeCategory.title, locale);
   const description = localized(activeCategory.description, locale);
-  const cards = showImages ? getCategoryImageCards(activeCategory.id) : [];
+  const cards = MENU_IMAGES_ENABLED && showImages ? getCategoryImageCards(activeCategory.id) : [];
   const items = activeCategory.items;
 
   return (

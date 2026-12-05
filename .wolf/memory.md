@@ -497,3 +497,26 @@
 | 16:21 | Edited src/app/api/reservation/reservationValidation.ts | 2→4 lines | ~41 |
 | 16:21 | formatDateBg: added timeZone UTC to prevent day shift | reservationValidation.ts | done | ~1k |
 | 16:21 | Session end: 2 writes across 2 files (useReservationForm.js, reservationValidation.ts) | 0 reads | ~101 tok |
+| 16:22 | Session end: 2 writes across 2 files (useReservationForm.js, reservationValidation.ts) | 0 reads | ~101 tok |
+
+## Session: 2026-12-05 11:44
+
+| Time | Action | File(s) | Outcome | ~Tokens |
+|------|--------|---------|---------|--------|
+| 11:50 | Created C:/Users/melih/.claude/plans/cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md | — | ~361 |
+| 11:54 | Edited src/app/masa/masaConstants.ts | expanded (+8 lines) | ~69 |
+| 11:54 | Edited src/app/masa/MasaMenuList.tsx | inline fix | ~28 |
+| 11:54 | Edited src/app/masa/MasaMenuList.tsx | added 1 import(s) | ~32 |
+| 11:54 | Edited src/app/masa/MasaDrawer.tsx | 22→24 lines | ~267 |
+| 11:54 | Edited src/app/masa/MasaDrawer.tsx | added 1 import(s) | ~27 |
+| 11:57 | Disabled QR menu photos via MENU_IMAGES_ENABLED; tsc ok, jest 123/125 (2 budgetParse BGN failures, untouched), verified in browser | src/app/masa/ | done | ~300 |
+| 11:56 | Session end: 6 writes across 4 files (cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md, masaConstants.ts, MasaMenuList.tsx, MasaDrawer.tsx) | 5 reads | ~2044 tok |
+| 11:58 | Edited public/data/menu.json | expanded (+116 lines) | ~1259 |
+| 11:58 | Edited public/data/menu.json | inline fix | ~10 |
+| 11:58 | Edited src/app/masa/wizard/types.ts | 3→4 lines | ~22 |
+| 11:59 | Edited src/app/masa/masaCategoryIcons.tsx | 2→3 lines | ~8 |
+| 11:59 | Edited src/app/masa/masaCategoryIcons.tsx | 2→3 lines | ~16 |
+| 11:59 | Edited src/app/masa/wizard/menuTags.ts | expanded (+22 lines) | ~426 |
+| 11:59 | Edited src/app/masa/wizard/menuTags.ts | 2→3 lines | ~15 |
+| 12:05 | Added soft-drinks category (12 items, bg/tr/en, order 15) + icon, drink category, wizard tags; tsc ok, jest 123/125 (same 2 budgetParse) | public/data/menu.json, src/app/masa/ | done | ~3000 |
+| 11:59 | Session end: 13 writes across 8 files (cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md, masaConstants.ts, MasaMenuList.tsx, MasaDrawer.tsx, menu.json) | 9 reads | ~3800 tok |

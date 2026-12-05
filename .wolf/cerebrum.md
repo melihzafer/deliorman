@@ -9,6 +9,7 @@
 <!-- How the user likes things done. Code style, tools, patterns, communication. -->
 
 ## Key Learnings
+- [2026-12-05] QR-menu photos are disabled via `MENU_IMAGES_ENABLED = false` in `src/app/masa/masaConstants.ts`: `MasaMenuList` skips the photo strip and `MasaDrawer` hides the photo toggle. Flip the flag to re-enable.
 
 - **Project:** deliorman
 - **Description:** > A modern, fully responsive restaurant website for Deliorman Restaurant located in Samuil, Razgrad, Bulgaria. Features online table reservations, interactive menu showcase, and elegant UI/UX design.

@@ -280,11 +280,34 @@ const WHISKEY_VODKA: Record<string, ItemTags> = {
 };
 
 // ---------------------------------------------------------------------------
+// SOFT DRINKS
+// ---------------------------------------------------------------------------
+
+const cold = (over: Partial<ItemTags>): ItemTags =>
+  t({ state: "non-alcoholic", profile: "fruity", temp: "cold", vibe: "light", portion: "snack", course: "drink", ...over });
+
+const SOFT_DRINKS: Record<string, ItemTags> = {
+  "coca-cola": cold({ profile: "caffeine", vibe: "comfort", flavors: ["sweet", "fresh"] }),
+  "coca-cola-zero": cold({ profile: "caffeine", vibe: "modern", flavors: ["sweet", "fresh"] }),
+  "fanta-portokal": cold({ flavors: ["sweet", "fruity", "fresh"] }),
+  "fanta-limon": cold({ flavors: ["sweet", "tart", "fresh"] }),
+  "sprayt": cold({ flavors: ["sweet", "tart", "fresh"] }),
+  "shveps-soda": cold({ profile: "na", flavors: ["fresh"] }),
+  "shveps": cold({ flavors: ["bitter", "fruity", "fresh"] }),
+  "naturalen-sok-kapi": cold({ protein: "fruit", flavors: ["sweet", "fruity"] }),
+  "studen-chay": cold({ profile: "herbal", flavors: ["sweet", "fruity", "fresh"] }),
+  "mineralna-voda-bankya": cold({ profile: "na", flavors: ["fresh"] }),
+  "red-bull": cold({ profile: "caffeine", vibe: "modern", flavors: ["sweet", "tart"] }),
+  "ayran": cold({ profile: "na", vibe: "traditional-bg", protein: "dairy", flavors: ["savory", "fresh"], textures: ["creamy"] }),
+};
+
+// ---------------------------------------------------------------------------
 // Export — the full tag map keyed by item id.
 // ---------------------------------------------------------------------------
 
 export const ITEM_TAGS: Record<string, ItemTags> = {
   ...HOT_BEVERAGES,
+  ...SOFT_DRINKS,
   ...SALADS,
   ...HOT_APPETIZERS,
   ...SOUPS_SANDWICHES,

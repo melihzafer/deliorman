@@ -1,6 +1,7 @@
 import React from "react";
 import {
   Coffee,
+  CupSoda,
   Leaf,
   Soup,
   Pizza,
@@ -37,6 +38,7 @@ function BurgerIcon(props: React.SVGProps<SVGSVGElement>) {
 
 const categoryIcons: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
   "hot-beverages": Coffee,
+  "soft-drinks": CupSoda,
   salads: Leaf,
   "hot-appetizers": UtensilsCrossed,
   "soups-sandwiches": Soup,

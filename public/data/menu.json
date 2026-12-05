@@ -212,6 +212,122 @@
       ]
     },
     {
+      "id": "soft-drinks",
+      "order": 15,
+      "title": { "bg": "Безалкохолни", "tr": "Alkolsüz İçecekler", "en": "Soft Drinks" },
+      "description": {
+        "bg": "Газирани напитки, сокове, студен чай и вода",
+        "tr": "Gazlı içecekler, meyve suları, soğuk çay ve su.",
+        "en": "Fizzy drinks, juices, iced tea and water."
+      },
+      "items": [
+        {
+          "id": "coca-cola",
+          "title": { "bg": "Кока-Кола", "tr": "Coca-Cola", "en": "Coca-Cola" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "250 ml",
+          "price": 1.5,
+          "allergens": []
+        },
+        {
+          "id": "coca-cola-zero",
+          "title": { "bg": "Кока-Кола Зиро", "tr": "Coca-Cola Zero", "en": "Coca-Cola Zero" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "250 ml",
+          "price": 1.5,
+          "allergens": []
+        },
+        {
+          "id": "fanta-portokal",
+          "title": { "bg": "Фанта портокал", "tr": "Fanta Portakal", "en": "Fanta Orange" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "250 ml",
+          "price": 1.5,
+          "allergens": []
+        },
+        {
+          "id": "fanta-limon",
+          "title": { "bg": "Фанта лимон", "tr": "Fanta Limon", "en": "Fanta Lemon" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "250 ml",
+          "price": 1.5,
+          "allergens": []
+        },
+        {
+          "id": "sprayt",
+          "title": { "bg": "Спрайт", "tr": "Sprite", "en": "Sprite" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "250 ml",
+          "price": 1.5,
+          "allergens": []
+        },
+        {
+          "id": "shveps-soda",
+          "title": { "bg": "Швепс Сода", "tr": "Schweppes Soda", "en": "Schweppes Soda Water" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "250 ml",
+          "price": 1.3,
+          "allergens": []
+        },
+        {
+          "id": "shveps",
+          "title": { "bg": "Швепс", "tr": "Schweppes", "en": "Schweppes" },
+          "description": {
+            "bg": "мандарина, битер лимон, тоник, розов грейпфрут, розов тоник",
+            "tr": "mandalina, bitter lemon, tonik, pembe greyfurt, pembe tonik",
+            "en": "mandarin, bitter lemon, tonic, pink grapefruit, pink tonic"
+          },
+          "amount": "250 ml",
+          "price": 1.5,
+          "allergens": []
+        },
+        {
+          "id": "naturalen-sok-kapi",
+          "title": { "bg": "Натурален сок „Капи“", "tr": "Cappy Doğal Meyve Suyu", "en": "Cappy Natural Juice" },
+          "description": {
+            "bg": "праскова, кайсия, зелена ябълка, портокал, вишна, ябълка",
+            "tr": "şeftali, kayısı, yeşil elma, portakal, vişne, elma",
+            "en": "peach, apricot, green apple, orange, sour cherry, apple"
+          },
+          "amount": "250 ml",
+          "price": 1.6,
+          "allergens": []
+        },
+        {
+          "id": "studen-chay",
+          "title": { "bg": "Студен чай", "tr": "Soğuk Çay", "en": "Iced Tea" },
+          "description": { "bg": "праскова, лимон, лайм", "tr": "şeftali, limon, misket limonu", "en": "peach, lemon, lime" },
+          "amount": "250 ml",
+          "price": 1.6,
+          "allergens": []
+        },
+        {
+          "id": "mineralna-voda-bankya",
+          "title": { "bg": "Минерална вода „Банкя“", "tr": "Bankya Doğal Mineralli Su", "en": "Bankya Mineral Water" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "330 ml",
+          "price": 1.2,
+          "allergens": []
+        },
+        {
+          "id": "red-bull",
+          "title": { "bg": "Енергийна напитка Red Bull", "tr": "Red Bull Enerji İçeceği", "en": "Red Bull Energy Drink" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "250 ml",
+          "price": 2.9,
+          "allergens": []
+        },
+        {
+          "id": "ayran",
+          "title": { "bg": "Айран", "tr": "Ayran", "en": "Ayran" },
+          "description": { "bg": "", "tr": "", "en": "" },
+          "amount": "250 ml",
+          "price": 1.3,
+          "allergens": []
+        }
+      ]
+    },
+    {
       "id": "salads",
       "order": 20,
       "title": {
