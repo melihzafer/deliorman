@@ -520,3 +520,13 @@
 | 11:59 | Edited src/app/masa/wizard/menuTags.ts | 2→3 lines | ~15 |
 | 12:05 | Added soft-drinks category (12 items, bg/tr/en, order 15) + icon, drink category, wizard tags; tsc ok, jest 123/125 (same 2 budgetParse) | public/data/menu.json, src/app/masa/ | done | ~3000 |
 | 11:59 | Session end: 13 writes across 8 files (cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md, masaConstants.ts, MasaMenuList.tsx, MasaDrawer.tsx, menu.json) | 9 reads | ~3800 tok |
+| 12:03 | Session end: 13 writes across 8 files (cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md, masaConstants.ts, MasaMenuList.tsx, MasaDrawer.tsx, menu.json) | 9 reads | ~3800 tok |
+| 12:06 | Session end: 13 writes across 8 files (cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md, masaConstants.ts, MasaMenuList.tsx, MasaDrawer.tsx, menu.json) | 9 reads | ~3800 tok |
+| 12:11 | Edited public/data/menu.json | 3→3 lines | ~16 |
+| 12:12 | Session end: 14 writes across 8 files (cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md, masaConstants.ts, MasaMenuList.tsx, MasaDrawer.tsx, menu.json) | 9 reads | ~3816 tok |
+| 12:17 | Session end: 14 writes across 8 files (cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md, masaConstants.ts, MasaMenuList.tsx, MasaDrawer.tsx, menu.json) | 12 reads | ~3816 tok |
+| 12:19 | Edited src/data/menu.json | 3→3 lines | ~29 |
+| 12:19 | Edited src/data/menu.json | expanded (+20 lines) | ~412 |
+| 12:19 | Edited src/data/menu.translations.en.js | expanded (+14 lines) | ~184 |
+| 12:19 | Edited src/data/menu.translations.tr.js | expanded (+14 lines) | ~185 |
+| 12:19 | Session end: 18 writes across 10 files (cheerful-hopping-piglet-of-58e21c2f-beb2-425e-a8b0-4fe097c8e81f.md, masaConstants.ts, MasaMenuList.tsx, MasaDrawer.tsx, menu.json) | 12 reads | ~4626 tok |

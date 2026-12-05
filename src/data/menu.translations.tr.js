@@ -16,6 +16,20 @@ const menuTranslationsTr = {
     { title: "Süt Sürahisi" },
     { title: "Krema", text: "toz, yoğunlaştırılmış, sprey" },
   ],
+  "soft-drinks": [
+    { title: "Coca-Cola" },
+    { title: "Coca-Cola Zero" },
+    { title: "Fanta Portakal" },
+    { title: "Fanta Limon" },
+    { title: "Sprite" },
+    { title: "Schweppes Soda" },
+    { title: "Schweppes", text: "mandalina, bitter lemon, tonik, pembe greyfurt, pembe tonik" },
+    { title: "Cappy Doğal Meyve Suyu", text: "şeftali, kayısı, yeşil elma, portakal, vişne, elma" },
+    { title: "Soğuk Çay", text: "şeftali, limon, misket limonu" },
+    { title: "Bankya Doğal Mineralli Su" },
+    { title: "Red Bull Enerji İçeceği" },
+    { title: "Ayran" },
+  ],
   salads: [
     {
       title: "Şopska Salatası",

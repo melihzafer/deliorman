@@ -16,6 +16,20 @@ const menuTranslationsEn = {
     { title: "Jug of Milk" },
     { title: "Cream", text: "powdered, condensed, spray" },
   ],
+  "soft-drinks": [
+    { title: "Coca-Cola" },
+    { title: "Coca-Cola Zero" },
+    { title: "Fanta Orange" },
+    { title: "Fanta Lemon" },
+    { title: "Sprite" },
+    { title: "Schweppes Soda Water" },
+    { title: "Schweppes", text: "mandarin, bitter lemon, tonic, pink grapefruit, pink tonic" },
+    { title: "Cappy Natural Juice", text: "peach, apricot, green apple, orange, sour cherry, apple" },
+    { title: "Iced Tea", text: "peach, lemon, lime" },
+    { title: "Bankya Mineral Water" },
+    { title: "Red Bull Energy Drink" },
+    { title: "Ayran" },
+  ],
   salads: [
     {
       title: "Shopska Salad",
