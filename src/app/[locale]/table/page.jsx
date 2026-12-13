@@ -13,5 +13,5 @@ export default async function TablePage() {
 
   // Headings use Playfair Display, already self-hosted globally by the root
   // layout (next/font, incl. Cyrillic) — no extra render-blocking font request.
-  return <MasaClient initialLocale={locale} />;
+  return <MasaClient initialLocale={locale} serverNowMs={Date.now()} />;
 }

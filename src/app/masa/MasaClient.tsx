@@ -19,9 +19,15 @@ import { useMasaSession } from "./useMasaSession";
 import { useWaiterCall } from "./useWaiterCall";
 import { playClick } from "./masaAudioUtils";
 import { MasaTasteWizard } from "./MasaTasteWizard";
+import { NewYearPromoModal } from "./campaigns/new-year/NewYearPromoModal";
+import { NewYearTicker } from "./campaigns/new-year/NewYearTicker";
+import { NEW_YEAR_PREVIEW_PARAM } from "./campaigns/new-year/newYearCampaign";
+import { useNewYearCampaign } from "./campaigns/new-year/useNewYearCampaign";
 
 interface MasaClientProps {
   initialLocale?: Locale;
+  /** Server clock at render time; keeps time-based UI hydration-safe. */
+  serverNowMs: number;
 }
 
 function formatTime(seconds: number): string {
@@ -30,7 +36,7 @@ function formatTime(seconds: number): string {
   return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
 }
 
-export default function MasaClient({ initialLocale = "bg" }: MasaClientProps = {}) {
+export default function MasaClient({ initialLocale = "bg", serverNowMs }: MasaClientProps) {
   const searchParams = useSearchParams();
   const vipSecret = searchParams.get("vip")?.trim() || "";
   const isVipLink = vipSecret.length > 0;
@@ -60,6 +66,12 @@ export default function MasaClient({ initialLocale = "bg" }: MasaClientProps = {
   } = useMasaSession({ locale, tableId, vipSecret });
 
   const isVip = role === "vip";
+
+  const newYear = useNewYearCampaign({
+    serverNowMs,
+    preview: searchParams.get(NEW_YEAR_PREVIEW_PARAM),
+    menuReady: sessionState === "active",
+  });
 
   const { callState, callWaiter, cooldownSeconds, feedback, isEnabled: isWaiterCallEnabled } = useWaiterCall({
     blockSession,
@@ -155,6 +167,8 @@ export default function MasaClient({ initialLocale = "bg" }: MasaClientProps = {
           styles={styles}
           tableId={tableId}
         />
+
+        {newYear.isActive ? <NewYearTicker locale={locale} onOpen={newYear.openPromo} /> : null}
 
         {sessionActive ? (
           <MasaCategoryBar
@@ -281,6 +295,10 @@ export default function MasaClient({ initialLocale = "bg" }: MasaClientProps = {
           showImages={showImages}
           onShowImagesChange={handleShowImagesChange}
         />
+      ) : null}
+
+      {newYear.isPromoOpen ? (
+        <NewYearPromoModal locale={locale} onClose={newYear.dismissPromo} />
       ) : null}
 
       {wizardOpen ? (

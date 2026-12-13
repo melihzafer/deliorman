@@ -1,0 +1,505 @@
+/* New Year 2027 campaign — ticker + pop-up.
+   Rendered inside `.page` of menu.module.scss, which supplies --font-sans and
+   --font-display. */
+
+$wine: #4a0812;
+$wine-mid: #6e101e;
+$wine-ink: #3d060e;
+$gold: #d4af37;
+$gold-light: #e8ca72;
+$gold-deep: #c99d3b;
+$cream: #fff8eb;
+
+/* ---------------- Ticker ---------------- */
+.ticker {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: solid rgba($gold, 0.55);
+  border-width: 1px 0;
+  border-radius: 0;
+  background: linear-gradient(90deg, $wine 0%, $wine-mid 50%, $wine 100%);
+  color: $cream;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  text-align: left;
+  cursor: pointer;
+
+  &:focus-visible {
+    outline-offset: -3px !important; // keep the site-wide ring inside the bar
+  }
+}
+
+/* Sits above the track; its fading edge overlaps the scrolling text. */
+.badgeWrap {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  margin-right: -22px;
+  padding: 0 26px 0 12px;
+  background: linear-gradient(90deg, $wine 0%, $wine calc(100% - 24px), rgba($wine, 0) 100%);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, $gold-light 0%, $gold-deep 100%);
+  color: $wine-ink;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.tickerWindow {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.track {
+  flex: 0 0 auto;
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  /* Three messages per half: 72s keeps each one at a readable ~24s. */
+  animation: newYearMarquee 72s linear infinite;
+}
+
+.ticker:hover .track {
+  animation-play-state: paused;
+}
+
+.trackHalf,
+.message {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Padding, not a flex gap, so both halves have exactly the same width. */
+.message > span {
+  padding-left: 14px;
+}
+
+.message > span:first-child {
+  padding-left: 22px;
+}
+
+.message > .divider {
+  color: $gold-light;
+}
+
+.message > .divider:last-child {
+  margin-right: -8px;
+}
+
+.staticMessage {
+  display: none;
+}
+
+@keyframes newYearMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ---------------- Pop-up ---------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 70; // above the settings drawer (60), below the taste wizard (100)
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 4.2vw, 20px);
+  background: rgba(18, 4, 7, 0.72);
+  backdrop-filter: blur(3px);
+  animation: newYearScrimIn 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 358px;
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: hidden;
+  border-radius: 14px;
+  background: $wine-ink;
+  box-shadow: 0 24px 54px rgba(12, 2, 4, 0.64);
+  animation: newYearCardSettle 300ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  &::selection,
+  *::selection {
+    background: rgba($wine, 0.2);
+    color: $wine-ink;
+  }
+
+  /* Focused by script on open, so the site-wide ring (an !important rule on
+     [tabindex]) is only noise here. */
+  .overlay &:focus-visible {
+    outline: none !important;
+  }
+}
+
+/* Night sky for the fireworks, with the close button in its free corner. */
+.cardHeader {
+  position: relative;
+  flex: 0 0 auto;
+  height: 112px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2a0309 0%, $wine 100%);
+  border-bottom: 1.5px solid rgba($gold, 0.58);
+}
+
+.art {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The shells go off once, one after another, when the pop-up opens. */
+.burst {
+  transform-origin: 0 0;
+  animation: newYearBurst 900ms cubic-bezier(0.16, 1, 0.3, 1) 120ms backwards;
+}
+
+.burstSecond {
+  animation-delay: 380ms;
+}
+
+.burstThird {
+  animation-delay: 620ms;
+}
+
+.close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba($gold-light, 0.36);
+  border-radius: 10px;
+  background: $wine;
+  color: $cream;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease;
+
+  &:hover {
+    background: $wine-mid;
+    border-color: rgba($gold-light, 0.62);
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $cream !important;
+    outline-offset: 2px !important;
+  }
+}
+
+/* Scrolls on short screens while the fireworks and close button stay pinned. */
+.cardBody {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba($wine, 0.35) transparent;
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: rgba($wine, 0.35);
+    border-radius: 999px;
+  }
+}
+
+/* Heavy warm-cotton letterpress invitation sheet. */
+.sheet {
+  padding: 22px 20px 18px;
+  background: #fbf3e4;
+  text-align: left;
+}
+
+.headline {
+  margin: 0 0 13px;
+  color: $wine;
+  font-family: var(--font-display);
+  font-size: clamp(21px, 6.2vw, 25.5px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.ornamentRule {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 13px;
+}
+
+.ruleLead {
+  flex: 0 0 28px;
+  height: 1.5px;
+  background: $wine;
+}
+
+.ruleDiamond {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  background: #b98b27;
+  transform: rotate(45deg);
+}
+
+.ruleTail {
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba($wine, 0.18);
+}
+
+.body {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.bodyLead {
+  display: block;
+  color: #2f1216;
+  font-family: var(--font-sans);
+  font-size: clamp(14.25px, 3.9vw, 15px);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.bodySignoff {
+  display: block;
+  color: #7a1020;
+  font-family: var(--font-display);
+  font-size: clamp(16.5px, 4.5vw, 18px);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Perforated wine ticket stub anchoring the primary call action. */
+.ticketFoot {
+  padding: 15px 16px 20px;
+  border-top: 1.5px solid rgba($gold, 0.58);
+  background: $wine-ink;
+}
+
+/* Raised key: a darker lower edge shows it can be pressed, and pressing sinks it. */
+.cta {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 58px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #e7c76e;
+  box-shadow:
+    inset 0 1px 0 #f8e6ac,
+    0 4px 0 #a67a24,
+    0 10px 18px rgba(0, 0, 0, 0.45);
+  color: #32040b;
+  font-family: var(--font-sans);
+  text-align: left;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 140ms ease, transform 90ms ease, box-shadow 90ms ease;
+
+  &:hover {
+    background: #efd07b;
+    color: #32040b;
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow:
+      inset 0 1px 0 #f8e6ac,
+      0 1px 0 #a67a24,
+      0 3px 8px rgba(0, 0, 0, 0.4);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $cream !important;
+    outline-offset: 5px !important;
+  }
+}
+
+.ctaIcon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  background: $wine;
+  color: #f3d98d;
+}
+
+.ctaText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ctaMain {
+  color: #32040b;
+  font-size: clamp(12.25px, 3.8vw, 15px);
+  font-weight: 700;
+  letter-spacing: 0.015em;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+.ctaSub {
+  color: $wine;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  line-height: 1.25;
+}
+
+@keyframes newYearScrimIn {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes newYearCardSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+    filter: blur(2px);
+  }
+}
+
+@keyframes newYearBurst {
+  from {
+    opacity: 0;
+    transform: scale(0.15);
+  }
+}
+
+/* Phones in landscape: widen slightly and tighten rhythm so the call button stays in view. */
+@media (max-height: 480px) {
+  .overlay {
+    padding: 10px 16px;
+  }
+
+  .card {
+    max-width: 432px;
+  }
+
+  .cardHeader {
+    height: 72px;
+  }
+
+  /* No room for it under the close button. */
+  .burstThird {
+    display: none;
+  }
+
+  .sheet {
+    padding: 13px 18px 11px;
+  }
+
+  .headline {
+    margin-bottom: 8px;
+    font-size: clamp(18.5px, 3.3vw, 20.5px);
+  }
+
+  .ornamentRule {
+    margin-bottom: 8px;
+  }
+
+  .body {
+    gap: 3px;
+  }
+
+  .bodyLead {
+    font-size: 13.75px;
+    line-height: 1.38;
+  }
+
+  .bodySignoff {
+    font-size: 15.5px;
+  }
+
+  .ticketFoot {
+    padding: 10px 16px 14px;
+  }
+
+  .cta {
+    min-height: 48px;
+    padding: 6px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    display: none;
+  }
+
+  .staticMessage {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0 12px 0 22px;
+    overflow: hidden;
+    line-height: 1.4;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .overlay,
+  .card,
+  .burst,
+  .close,
+  .cta {
+    animation: none;
+    transition: none;
+  }
+}
